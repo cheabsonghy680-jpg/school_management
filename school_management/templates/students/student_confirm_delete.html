@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Delete Student{% endblock %}
+{% block page_title %}Delete Student{% endblock %}
+
+{% block content %}
+<div class="card confirm-card shadow-sm text-center p-5">
+  <div class="danger-icon"><i class="bi bi-trash-fill"></i></div>
+  <h5 class="fw-bold mb-2">Delete Student</h5>
+  <p class="text-muted mb-4">
+    Are you sure you want to delete <strong>{{ student.first_name }} {{ student.last_name }}</strong>?
+    This will also remove all their attendance and fee records. This action cannot be undone.
+  </p>
+  <form method="post" class="d-flex justify-content-center gap-2">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger px-4">
+      <i class="bi bi-trash me-1"></i> Yes, Delete
+    </button>
+    <a href="{% url 'student_list' %}" class="btn btn-light px-4">Cancel</a>
+  </form>
+</div>
+{% endblock %}

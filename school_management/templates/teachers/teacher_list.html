@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Teachers{% endblock %}
+{% block page_title %}Teachers{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h4><i class="bi bi-person-badge-fill me-2 text-purple"></i>All Teachers</h4>
+  <a href="{% url 'teacher_create' %}" class="btn btn-primary">
+    <i class="bi bi-plus-lg me-1"></i> Add Teacher
+  </a>
+</div>
+
+<!-- Search + Table -->
+<div class="card table-card shadow-sm">
+  <div class="card-body p-0">
+    <div class="p-3 border-bottom d-flex align-items-center gap-3 flex-wrap">
+      <form method="get" class="d-flex gap-2 align-items-center flex-grow-1">
+        <div class="search-box flex-grow-1" style="max-width:320px">
+          <i class="bi bi-search"></i>
+          <input type="text" name="q" class="form-control" placeholder="Search teachers…" value="{{ query }}">
+        </div>
+        <button class="btn btn-outline-secondary btn-sm">Search</button>
+        {% if query %}<a href="{% url 'teacher_list' %}" class="btn btn-sm btn-light">Clear</a>{% endif %}
+      </form>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Teacher</th>
+            <th>Teacher ID</th>
+            <th>Subject</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Salary</th>
+            <th>Joined</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for teacher in teachers %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                {% if teacher.photo %}
+                  <img src="{{ teacher.photo.url }}" class="student-avatar" alt="">
+                {% else %}
+                  <div class="initials-avatar" style="background:#a855f7">{{ teacher.name|first|upper }}</div>
+                {% endif %}
+                <div class="fw-semibold">{{ teacher.name }}</div>
+              </div>
+            </td>
+            <td><span class="text-muted">{{ teacher.teacher_id }}</span></td>
+            <td>
+              <span class="status-badge" style="background:#faf5ff;color:#7c3aed">{{ teacher.subject }}</span>
+            </td>
+            <td>{{ teacher.email }}</td>
+            <td>{{ teacher.phone|default:"—" }}</td>
+            <td class="fw-semibold">${{ teacher.salary }}</td>
+            <td>{{ teacher.created_at|date:"M d, Y" }}</td>
+            <td class="text-end">
+              <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-sm btn-outline-primary me-1">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="text-center py-5 text-muted">
+              <i class="bi bi-person-badge fs-1 d-block mb-2 opacity-25"></i>
+              No teachers found{% if query %} for "{{ query }}"{% endif %}.
+              <a href="{% url 'teacher_create' %}" class="d-block mt-2">Add the first teacher</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Marks — {{ exam.name }}{% endblock %}
+{% block page_title %}Marks — {{ exam.name }}{% endblock %}
+
+{% block content %}
+<div class="mb-3 d-flex align-items-center gap-3">
+  <a href="{% url 'exam_list' %}" class="text-decoration-none text-muted">
+    <i class="bi bi-arrow-left me-1"></i> Back to Exams
+  </a>
+  <span class="text-muted">|</span>
+  <span class="text-muted">{{ exam.school_class }} &mdash; {{ exam.exam_date|date:"M d, Y" }}</span>
+</div>
+
+<div class="page-header">
+  <h4><i class="bi bi-list-ol me-2 text-red"></i>{{ exam.name }} — Marks</h4>
+  <a href="{% url 'mark_create' exam.pk %}" class="btn btn-primary">
+    <i class="bi bi-plus-lg me-1"></i> Add Mark
+  </a>
+</div>
+
+<div class="card table-card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Grade</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for mark in marks %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="initials-avatar" style="background:#ef4444">
+                  {{ mark.student.first_name|first }}{{ mark.student.last_name|first }}
+                </div>
+                <div class="fw-semibold">{{ mark.student }}</div>
+              </div>
+            </td>
+            <td>{{ mark.subject }}</td>
+            <td>
+              <span class="fw-bold fs-6">{{ mark.score }}</span>
+              <span class="text-muted small">/ 100</span>
+            </td>
+            <td>
+              {% if mark.grade %}
+                <span class="status-badge
+                  {% if mark.grade == 'A' %}badge-present
+                  {% elif mark.grade == 'B' %}badge-late
+                  {% elif mark.grade == 'C' %}badge-pending
+                  {% else %}badge-absent{% endif %}">
+                  {{ mark.grade }}
+                </span>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a href="{% url 'mark_update' mark.pk %}" class="btn btn-sm btn-outline-primary me-1">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a href="{% url 'mark_delete' mark.pk %}" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="text-center py-5 text-muted">
+              <i class="bi bi-file-earmark-text fs-1 d-block mb-2 opacity-25"></i>
+              No marks recorded yet.
+              <a href="{% url 'mark_create' exam.pk %}" class="d-block mt-2">Add the first mark</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

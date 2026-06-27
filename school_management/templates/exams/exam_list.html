@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Exams{% endblock %}
+{% block page_title %}Exams{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h4><i class="bi bi-journal-check me-2 text-red"></i>Exams</h4>
+  <a href="{% url 'exam_create' %}" class="btn btn-primary">
+    <i class="bi bi-plus-lg me-1"></i> Schedule Exam
+  </a>
+</div>
+
+<div class="card table-card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Exam Name</th>
+            <th>Class</th>
+            <th>Date</th>
+            <th>Total Marks</th>
+            <th>Created</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exam in exams %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="stat-icon bg-red-soft" style="width:34px;height:34px;border-radius:8px">
+                  <i class="bi bi-journal-check text-red" style="font-size:14px"></i>
+                </div>
+                <div class="fw-semibold">{{ exam.name }}</div>
+              </div>
+            </td>
+            <td>{{ exam.school_class }}</td>
+            <td>{{ exam.exam_date|date:"M d, Y" }}</td>
+            <td>
+              <a href="{% url 'mark_list' exam.pk %}" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-list-ol me-1"></i> View Marks
+              </a>
+            </td>
+            <td>{{ exam.created_at|date:"M d, Y" }}</td>
+            <td class="text-end">
+              <a href="{% url 'exam_update' exam.pk %}" class="btn btn-sm btn-outline-primary me-1">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a href="{% url 'exam_delete' exam.pk %}" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-5 text-muted">
+              <i class="bi bi-journal fs-1 d-block mb-2 opacity-25"></i>
+              No exams scheduled yet.
+              <a href="{% url 'exam_create' %}" class="d-block mt-2">Schedule the first exam</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
